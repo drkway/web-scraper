@@ -1,11 +1,15 @@
 import argparse
 import sys
 import re
-from scraper.providers import remoteok
 from scraper.exporter import save_csv, save_json
+from scraper.providers import remoteok, remotive,arbeitnow,adzuna
+
 
 PROVIDERS = {
     "remoteok": remoteok,
+    "remotive": remotive,
+    "arbeitnow": arbeitnow,
+    "adzuna": adzuna
 }
 
 

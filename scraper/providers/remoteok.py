@@ -51,7 +51,7 @@ def _parse_date(value):
         return None
 
 
-def search(query, limit=50):
+def search(query, limit=1000):
     headers = {"User-Agent": "job-scraper/0.1 (+https://example.com)"}
     try:
         r = requests.get(API_URL, headers=headers, timeout=15)
