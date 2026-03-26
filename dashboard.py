@@ -2,7 +2,10 @@ import streamlit as st
 import pandas as pd
 import json
 import glob
+<<<<<<< HEAD
 import re
+=======
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
 from collections import Counter
 from datetime import datetime
 import plotly.express as px
@@ -12,6 +15,7 @@ st.set_page_config(page_title="Job Market Dashboard", layout="wide")
 
 st.title("📊 Job Market Intelligence Dashboard")
 
+<<<<<<< HEAD
 def strip_html_tags(text):
     """Remove HTML tags from text"""
     if not text:
@@ -19,6 +23,8 @@ def strip_html_tags(text):
     clean = re.compile('<.*?>')
     return re.sub(clean, '', text)
 
+=======
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
 # Load data
 @st.cache_data
 def load_job_data():
@@ -112,7 +118,11 @@ with col4:
 st.divider()
 
 # Tabs for different views
+<<<<<<< HEAD
 tab1, tab2, tab3, tab4, tab5 = st.tabs(["Overview", "Tags", "Companies", "Timeline", "Browse & Filter"])
+=======
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["Overview", "Locations", "Tags", "Companies", "Timeline"])
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
 
 with tab1:
     col1, col2 = st.columns(2)
@@ -135,7 +145,11 @@ with tab1:
                     fig = px.pie(values=values, names=labels,
                                 title="Remote vs On-site Distribution",
                                 color_discrete_map={"Remote": "#00CC96", "On-site": "#EF553B"})
+<<<<<<< HEAD
                     st.plotly_chart(fig, use_container_width=True, key="remote_distribution")
+=======
+                    st.plotly_chart(fig, use_container_width=True)
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
     
     with col2:
         # Top companies
@@ -144,9 +158,24 @@ with tab1:
             fig = px.bar(x=company_counts.values, y=company_counts.index, 
                         orientation="h", title="Top 10 Companies",
                         labels={"x": "Number of Jobs", "y": "Company"})
+<<<<<<< HEAD
             st.plotly_chart(fig, use_container_width=True, key="top_companies_overview")
 
 with tab2:
+=======
+            st.plotly_chart(fig, use_container_width=True)
+
+with tab2:
+    # Top locations
+    location_counts = df["location"].value_counts().head(15)
+    fig = px.bar(x=location_counts.index, y=location_counts.values,
+                title="Job Postings by Location (Top 15)",
+                labels={"x": "Location", "y": "Count"})
+    fig.update_xaxes(tickangle=-45)
+    st.plotly_chart(fig, use_container_width=True)
+
+with tab3:
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
     # Extract and analyze tags
     all_tags = []
     if "tags" in df.columns:
@@ -162,16 +191,25 @@ with tab2:
         fig = px.bar(tags_df, x="Count", y="Tag", orientation="h",
                     title="Top 20 Job Tags/Skills",
                     labels={"Count": "Frequency", "Tag": ""})
+<<<<<<< HEAD
         st.plotly_chart(fig, use_container_width=True, key="top_tags")
     else:
         st.info("No tags data available")
 
 with tab3:
+=======
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.info("No tags data available")
+
+with tab4:
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
     # Top companies analysis
     company_counts = df["company"].value_counts().head(20)
     fig = px.bar(x=company_counts.values, y=company_counts.index, 
                 orientation="h", title="Top 20 Companies by Job Postings",
                 labels={"x": "Number of Jobs", "y": "Company"})
+<<<<<<< HEAD
     st.plotly_chart(fig, use_container_width=True, key="top_companies_detailed")
     
     # Company details table
@@ -188,12 +226,28 @@ with tab3:
         st.warning(f"Could not load company details: {e}")
 
 with tab4:
+=======
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # Company details table
+    st.subheader("Company Details")
+    company_details = df.groupby("company").agg({
+        "position": "count",
+        "location": lambda x: ", ".join(x.unique()[:3]),
+        "remote": lambda x: f"{(x.sum()/len(x)*100):.0f}% remote"
+    }).rename(columns={"position": "Jobs", "location": "Locations", "remote": "Remote %"})
+    company_details = company_details.sort_values("Jobs", ascending=False).head(10)
+    st.dataframe(company_details, use_container_width=True)
+
+with tab5:
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
     # Timeline view
     if "date" in df.columns and df["date"].notna().any():
         timeline_df = df.groupby(df["date"].dt.date).size().reset_index(name="count")
         fig = px.line(timeline_df, x="date", y="count",
                      title="Job Postings Over Time",
                      labels={"date": "Date", "count": "Number of Jobs"})
+<<<<<<< HEAD
         st.plotly_chart(fig, use_container_width=True, key="timeline")
     else:
         st.info("Date data not available for timeline view")
@@ -283,6 +337,12 @@ with tab5:
     else:
         st.info("No jobs found matching your filters. Try adjusting your search!")
 5
+=======
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.info("Date data not available for timeline view")
+
+>>>>>>> 4c444ff5f81f4804e3241a86c94fb379bab26116
 st.divider()
 
 # Data explorer
